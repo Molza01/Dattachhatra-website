@@ -10,8 +10,8 @@ const nextConfig = {
     turbopackFileSystemCacheForDev: false,
   },
   outputFileTracingExcludes: {
-    "/*": [".phase2-work/**/*", ".phase4-work/**/*", ".phase5-work/**/*", ".phase51-work/**/*"],
-    "next-server": [".phase2-work/**/*", ".phase4-work/**/*", ".phase5-work/**/*", ".phase51-work/**/*"],
+    "/*": [".phase2-work/**/*", ".phase4-work/**/*", ".phase5-work/**/*", ".phase51-work/**/*", ".hero-cdn-work/**/*"],
+    "next-server": [".phase2-work/**/*", ".phase4-work/**/*", ".phase5-work/**/*", ".phase51-work/**/*", ".hero-cdn-work/**/*"],
   },
   async headers() {
     return [

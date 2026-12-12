@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { preconnect } from "react-dom";
 
-import { createFrameLoader, type FrameSequence } from "@/lib/hero-frames";
+import { createFrameLoader, HERO_CDN_BASE_URL, resolveHeroFrameSource, type FrameSequence } from "@/lib/hero-frames";
 import { cinematicQuery, gsap, ScrollTrigger, useGSAP } from "@/lib/motion";
 
 export function HeroMotion({
@@ -28,6 +29,12 @@ export function HeroMotion({
       if (connection?.saveData) return;
       const context = surface.getContext("2d", { alpha: false });
       if (!context) return;
+
+      const queryOverride = new URLSearchParams(window.location.search).get("heroSource");
+      const sourceMode = resolveHeroFrameSource(queryOverride);
+      if (sourceMode === "cdn") {
+        preconnect(new URL(HERO_CDN_BASE_URL).origin, { crossOrigin: "anonymous" });
+      }
 
       let displayedFrame = -1;
       let requestedFrame = 0;
@@ -71,7 +78,7 @@ export function HeroMotion({
         delete section.dataset.presentation;
         delete section.dataset.chapter;
         section.style.removeProperty("--film-progress");
-      });
+      }, { sourceMode });
 
       function resize() {
         if (!surface) return;
