@@ -1,0 +1,30 @@
+{
+  "desktop": {
+    "width": 1280,
+    "height": 720,
+    "fps": 15,
+    "frameCount": 300,
+    "framePrefix": "frame-",
+    "frameDigits": 4,
+    "quality": 82,
+    "firstFrameBytes": 89820,
+    "medianFrameBytes": 82248,
+    "largestFrameBytes": 90266,
+    "bytes": 21607554,
+    "digest": "e06afde5e72d",
+    "basePath": "/frames/hero/desktop-15fps-q82-e06afde5e72d"
+  },
+  "poster": {
+    "src": "/images/hero/dattachhatra-dusk-e06afde5e72d.webp",
+    "width": 1280,
+    "height": 720,
+    "bytes": 89820
+  },
+  "mobilePoster": {
+    "src": "/images/hero/dattachhatra-dusk-mobile.webp",
+    "width": 720,
+    "height": 720,
+    "bytes": 64094
+  },
+  "totalBytes": 21761468
+}

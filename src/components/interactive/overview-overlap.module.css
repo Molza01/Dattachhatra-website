@@ -1,0 +1,22 @@
+@media (min-width: 1024px) and (min-height: 560px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stack {
+    isolation: isolate;
+  }
+
+  .stack > :global(#overview) {
+    position: sticky;
+    top: min(var(--header-height), calc(100svh - var(--overview-height)));
+    z-index: 0;
+  }
+
+  /* Keep focused overview content in flow so it can scroll into view. */
+  .stack > :global(#overview:focus-within) {
+    position: relative;
+    top: auto;
+  }
+
+  .stack > :global(#nashik) {
+    position: relative;
+    z-index: 1;
+  }
+}

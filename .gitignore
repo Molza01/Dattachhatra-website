@@ -1,0 +1,12 @@
+/node_modules/
+/.next/
+/out/
+/next-env.d.ts
+*.tsbuildinfo
+.env*
+/.npm-cache/
+/.phase1-work/
+/.phase2-work/
+/.phase4-work/
+/.phase5-work/
+/.phase51-work/

@@ -1,0 +1,10 @@
+.page { padding-top: var(--header-height); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page { animation: route-entry 360ms ease-out; }
+
+  @keyframes route-entry {
+    from { opacity: .83; }
+    to { opacity: 1; }
+  }
+}

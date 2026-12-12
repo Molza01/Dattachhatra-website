@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "./styles/navigation.css";
+@import "./styles/cinematic-hero.css";
+@import "./styles/overview.css";
+
+@theme {
+  --color-midnight: #101820;
+  --color-champagne: #c8a77d;
+  --color-ivory: #f5f1e9;
+  --color-glass: #344d63;
+  --color-vineyard: #26382d;
+  --font-display: "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+}
+
+:root {
+  --page-gutter: clamp(1.375rem, 5.35vw, 6rem);
+  --site-width: 105rem;
+  --header-height: 4.95rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    background-color: var(--color-midnight);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-midnight);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  inset: 0.75rem auto auto var(--page-gutter);
+  transform: translateY(-160%);
+  padding: 0.65rem 1rem;
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (width < 1100px) {
+  :root { --header-height: 4.25rem; }
+}

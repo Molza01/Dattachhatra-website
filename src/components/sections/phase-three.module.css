@@ -1,0 +1,250 @@
+.culture {
+  --editorial-accent: var(--color-champagne);
+  --editorial-copy: #e3dcd0;
+  --editorial-rule: rgb(200 167 125 / 36%);
+  background: var(--color-vineyard);
+  color: var(--color-ivory);
+}
+
+.architecture {
+  --editorial-accent: #67533a;
+  --editorial-copy: #354044;
+  --editorial-rule: rgb(103 83 58 / 29%);
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+}
+
+.inner {
+  width: min(100%, var(--site-width));
+  margin-inline: auto;
+  padding: clamp(5rem, 9vw, 10rem) var(--page-gutter);
+}
+
+.sectionHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: clamp(2rem, 6vw, 7rem);
+  row-gap: 1.5rem;
+  margin-bottom: clamp(2.75rem, 5.8vw, 6rem);
+}
+
+.eyebrow {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--editorial-accent);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 2rem;
+  height: 1px;
+  background: var(--color-champagne);
+  content: "";
+}
+
+.sectionHeader h2 {
+  font: 500 clamp(3.25rem, 6.3vw, 7.2rem)/0.91 var(--font-display);
+  letter-spacing: -0.052em;
+}
+
+.sectionHeader h2 em,
+.cultureTransition em {
+  color: var(--editorial-accent);
+  font-weight: inherit;
+}
+
+.lead,
+.chapterCopy p,
+.cultureTransition p,
+.architectureCopy p,
+.architectureTransition p {
+  max-width: 38ch;
+  color: var(--editorial-copy);
+  font-size: clamp(0.95rem, 1.12vw, 1.13rem);
+  line-height: 1.75;
+}
+
+.chapters {
+  display: grid;
+  gap: clamp(3.5rem, 8vw, 9rem);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  column-gap: clamp(0.65rem, 1.6vw, 1.75rem);
+  row-gap: 1.5rem;
+}
+
+.chapterCopy {
+  grid-column: 10 / -1;
+  grid-row: 1;
+  border-top: 1px solid var(--editorial-rule);
+  padding-top: 1.2rem;
+}
+
+.chapterNumber {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--color-champagne);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.chapterCopy h3,
+.architectureCopy h3 {
+  margin-bottom: 0.7rem;
+  font: 500 clamp(2.4rem, 4.1vw, 4.75rem)/0.96 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.cultureFigure {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.cultureImage {
+  aspect-ratio: 1.68;
+  overflow: hidden;
+  background: var(--color-midnight);
+}
+
+.cultureImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 43% 54%;
+}
+
+.cultureFigure figcaption,
+.towerRender figcaption {
+  margin-top: 0.8rem;
+  color: var(--editorial-copy);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.chapter[data-chapter="growth"] .chapterCopy { grid-column: 2 / 6; }
+.chapter[data-chapter="growth"] .cultureFigure { grid-column: 7 / -1; }
+.chapter[data-chapter="growth"] .cultureImage { aspect-ratio: 1.3; }
+.chapter[data-chapter="growth"] img { object-position: 39% 50%; }
+
+.chapter[data-chapter="craft"] .cultureFigure { grid-column: 2 / 9; }
+.chapter[data-chapter="craft"] .cultureImage { aspect-ratio: 1.5; }
+.chapter[data-chapter="craft"] img { object-position: 43% 58%; }
+.chapter[data-chapter="craft"] .chapterCopy { border-top: 3px double var(--editorial-rule); }
+
+.chapter[data-chapter="horizons"] .chapterCopy {
+  grid-column: 2 / -2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: end;
+  column-gap: 2rem;
+}
+
+.chapter[data-chapter="horizons"] .chapterNumber { grid-column: 1 / -1; }
+.chapter[data-chapter="horizons"] h3 { margin-bottom: 0; }
+.chapter[data-chapter="horizons"] .cultureFigure { grid-column: 1 / -1; grid-row: 2; }
+.chapter[data-chapter="horizons"] .cultureImage { aspect-ratio: 2.3; }
+.chapter[data-chapter="horizons"] img { object-position: 65% 36%; }
+
+.cultureTransition,
+.architectureTransition {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 6vw, 7rem);
+  margin-top: clamp(3.75rem, 8vw, 8rem);
+  padding-block: clamp(2rem, 4vw, 3.75rem) 0;
+  border-top: 1px solid var(--editorial-rule);
+}
+
+.cultureTransition h3,
+.architectureTransition h3 {
+  font: 500 clamp(2.7rem, 4.7vw, 5.75rem)/0.94 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+.evening {
+  width: 92%;
+  margin-inline: auto;
+}
+
+.towerRender img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-glass);
+}
+
+.towerRender figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--editorial-rule);
+}
+
+.towerRender figcaption span:first-child {
+  color: var(--editorial-accent);
+  font-weight: 800;
+}
+
+.daylight {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 9rem);
+  margin: clamp(3rem, 8vw, 8rem) 4% 0;
+}
+
+.architectureCopy {
+  border-top: 1px solid var(--editorial-rule);
+  padding-top: 1.3rem;
+}
+
+@media (width < 1024px) {
+  .chapterCopy { grid-column: 9 / -1; }
+  .chapter[data-chapter="craft"] .cultureFigure { grid-column: 1 / 9; }
+  .chapter[data-chapter="growth"] .chapterCopy { grid-column: 1 / 6; }
+}
+
+@media (width < 800px) {
+  .inner { padding-block: clamp(3.75rem, 10vw, 5.5rem); }
+
+  .sectionHeader,
+  .chapter,
+  .chapter[data-chapter="horizons"] .chapterCopy,
+  .cultureTransition,
+  .architectureTransition,
+  .daylight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sectionHeader h2 { font-size: clamp(2.85rem, 8.8vw, 5.6rem); }
+  .chapters { gap: 3.1rem; }
+
+  .chapter[data-chapter] .chapterCopy,
+  .chapter[data-chapter] .cultureFigure {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .chapter[data-chapter="horizons"] .chapterCopy { row-gap: 0.45rem; }
+  .chapter[data-chapter="horizons"] .cultureImage { aspect-ratio: 1.65; }
+  .chapter[data-chapter="growth"] .cultureImage { aspect-ratio: 1.43; }
+  .evening { width: 100%; }
+  .daylight { margin-inline: 0; }
+}
