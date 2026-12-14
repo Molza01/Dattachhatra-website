@@ -14,29 +14,37 @@ export function CommercialSelector({ mode }: { mode: "workspaces" | "configurati
   const contained = mode === "configurations";
   const DetailHeading = contained ? "h3" : "h2";
   const items = contained ? configurations : workspaces;
-  const [view, setView] = useState({ selected: 0, shown: 0, previous: -1, failed: false });
+  const [view, setView] = useState({ selected: 0, shown: 0, previous: -1, failed: false, loading: true, request: 0 });
   const [expanded, setExpanded] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement>(null);
-  const layers = [...new Set([view.previous, view.shown, view.selected])].filter((index) => index >= 0);
+  const layers = contained ? [view.selected] : [...new Set([view.previous, view.shown, view.selected])].filter((index) => index >= 0);
   const images = items.map(({ image }) => image);
 
   return <div className={styles.selector} data-selector={mode}>
     <div className={styles.selectorChoices} role="group" aria-label={contained ? "Commercial configurations" : "Workspace categories"}>
       {items.map(({ title }, index) => <button type="button" key={title} aria-pressed={index === view.selected}
-        onClick={() => setView((current) => index === current.previous
-          ? { selected: index, shown: index, previous: current.shown, failed: false }
+        onClick={() => setView((current) => contained
+          ? index === current.selected ? current
+            : { selected: index, shown: index, previous: -1, failed: false, loading: true, request: current.request + 1 }
+          : index === current.previous
+          ? { ...current, selected: index, shown: index, previous: current.shown, failed: false }
           : { ...current, selected: index, failed: false })}>{title}</button>)}
     </div>
     <figure className={styles.selectorFigure}>
-      <div className={styles.selectorMedia} data-contained={contained}>
+      <div className={styles.selectorMedia} data-contained={contained} aria-busy={contained ? view.loading : undefined}>
         {layers.map((index) => {
           const image = items[index].image;
-          const layer = index === view.shown ? "shown" : index === view.selected ? "pending" : "previous";
+          const layer = contained ? view.failed ? "pending" : "shown"
+            : index === view.shown ? "shown" : index === view.selected ? "pending" : "previous";
           return <Image key={image.src} src={image.src} alt={layer === "shown" ? image.alt : ""} aria-hidden={layer !== "shown"}
             fill sizes="(min-width: 1500px) 960px, (min-width: 850px) 61vw, 90vw" data-layer={layer} loading={index === 0 ? "eager" : "lazy"}
-            onLoad={() => setView((current) => current.selected === index && current.shown !== index
-              ? { ...current, shown: index, previous: current.shown, failed: false } : current)}
-            onError={() => setView((current) => current.selected === index ? { ...current, failed: true } : current)}
+            onLoad={() => setView((current) => contained
+              ? current.request === view.request && current.selected === index
+                ? { ...current, loading: false, failed: false } : current
+              : current.selected === index && current.shown !== index
+                ? { ...current, shown: index, previous: current.shown, failed: false } : current)}
+            onError={() => setView((current) => current.selected === index && (!contained || current.request === view.request)
+              ? { ...current, loading: false, failed: true } : current)}
           />;
         })}
       </div>

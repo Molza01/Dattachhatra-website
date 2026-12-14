@@ -17,8 +17,8 @@ export const towerLevels = [
     description: "Contemporary workspaces for growing businesses and professional teams.",
   },
   {
-    id: "coworking", label: "Level 02", name: "Co-working spaces", center: -8, height: 50,
-    eyebrow: "Level 02 · Co-working Spaces", heading: "Work. Connect. Collaborate.",
+    id: "coworking", label: "Level 02", name: "Working Spaces", center: -8, height: 50,
+    eyebrow: "Level 02 · Working Spaces", heading: "Work. Connect. Collaborate.",
     description: "Flexible workspaces designed around collaboration and productivity.",
   },
   {

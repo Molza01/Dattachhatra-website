@@ -130,10 +130,11 @@
 .selectorMedia { position: relative; isolation: isolate; aspect-ratio: 16 / 10; overflow: hidden; background: #233746; }
 .selectorMedia[data-contained="true"] { aspect-ratio: 4 / 3; background: #ede9df; border: 1px solid var(--line); }
 .selectorMedia img { object-fit: cover; }
-.selectorMedia[data-contained="true"] img { object-fit: contain; }
+.selectorMedia[data-contained="true"] img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .selectorMedia [data-layer="previous"] { z-index: 0; }
 .selectorMedia [data-layer="shown"] { z-index: 1; animation: appear 370ms ease both; }
 .selectorMedia [data-layer="pending"] { opacity: 0; }
+.selectorMedia[data-contained="true"] [data-layer="pending"] { visibility: hidden; pointer-events: none; }
 @keyframes appear { from { opacity: .1; } to { opacity: 1; } }
 
 .selectorDetails { border-top: 1px solid var(--line); padding-top: 1.35rem; }
